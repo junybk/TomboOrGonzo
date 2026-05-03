@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>トンボ or ゴンゾ — 聞き分けゲーム</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <p class="badge" aria-hidden="true">水面で　ひびく　二つのことば</p>
+      <h1 class="title">
+        <span class="title-tombo">トンボ</span>
+        <span class="title-or">or</span>
+        <span class="title-gonzo">ゴンゾ</span>
+      </h1>
+      <p class="subtitle">どちらの言葉が聞こえたか、当ててください。</p>
+    </header>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat">
+        <span class="stat-label">残り時間</span>
+        <span id="remaining" class="stat-value">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">正解</span>
+        <span id="round-correct" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">回答</span>
+        <span id="round-attempts" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <section class="play-area">
+      <button type="button" id="btn-start" class="btn btn-play" aria-describedby="play-hint">
+        <span class="btn-play-icon" aria-hidden="true">▶</span>
+        <span id="play-label">スタート</span>
+      </button>
+      <p id="play-hint" class="hint">スタートで20秒チャレンジが始まります。聞こえた言葉に答えてください。</p>
+
+      <div id="feedback" class="feedback" role="status" hidden></div>
+    </section>
+
+    <section class="choices" aria-label="答えの選択">
+      <button type="button" class="btn btn-choice" data-answer="tombo" disabled>トンボ</button>
+      <button type="button" class="btn btn-choice" data-answer="gonzo" disabled>ゴンゾ</button>
+    </section>
+
+  </div>
+
+  <audio id="audio-tombo" preload="auto" src="voice/tombo.wav"></audio>
+  <audio id="audio-gonzo" preload="auto" src="voice/gonzo.wav"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
